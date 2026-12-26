@@ -1,0 +1,62 @@
+{
+  "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr/0/",
+  "blocks": 880,
+  "blocks_sha256": "4d6c9b78852f44e252764ff63ba147547523268fb89f5d6b88236cdbeee840c3",
+  "mesh/x.tif": {
+    "shape": [
+      91,
+      219
+    ],
+    "dtype": "<f4",
+    "sha256": "5bd12d5549d8d10f3a51bbe4b1ecb4f436ee3d2877405fd864a912da5ffc7523"
+  },
+  "mesh/y.tif": {
+    "shape": [
+      91,
+      219
+    ],
+    "dtype": "<f4",
+    "sha256": "70c40a7fd36c59fdeff78605da505637f3c732b49acd42ee2a89eaf5ecdc0748"
+  },
+  "mesh/z.tif": {
+    "shape": [
+      91,
+      219
+    ],
+    "dtype": "<f4",
+    "sha256": "f69e164a994323c553b98ade4736a47b8b8764f4368e2aa1558a35ee947791b7"
+  },
+  "source.tif": {
+    "shape": [
+      91,
+      219
+    ],
+    "dtype": "|u1",
+    "sha256": "296104d0adddde16e7a739d2834108f313f1945a4ac10edc03dae5bc73dd703c"
+  },
+  "volume.npy": {
+    "shape": [
+      25,
+      1620,
+      3924
+    ],
+    "dtype": "|u1",
+    "sha256": "71b4a63277c29c24c2e0ee4a97da98640286e605c3f89392cab0c8c65c799e9c"
+  },
+  "valid.npy": {
+    "shape": [
+      1620,
+      3924
+    ],
+    "dtype": "|b1",
+    "sha256": "d504adb105bd381539db29f546aa340a257dff696e41319b272be348cc82841d"
+  },
+  "section.npy": {
+    "shape": [
+      385,
+      545
+    ],
+    "dtype": "|u1",
+    "sha256": "840c211ac51fd290d53999d6d4bb629164575f6b5aaa433847b1ad190416fbc9"
+  }
+}
