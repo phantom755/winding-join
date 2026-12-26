@@ -1,0 +1,76 @@
+{
+  "reference": "0211-20261028201525",
+  "voxel_um": 9.362,
+  "regions": {
+    "all": {
+      "nodes": 17231,
+      "projected": 13136,
+      "close": 11619,
+      "median_voxels": 1.1919610359284567,
+      "p90_voxels": 5.477932369008709,
+      "ink_nodes": 11616,
+      "reader-v3_vs_argus3": 0.80280625203573,
+      "reader-v3_vs_paired": 0.8475701066448826,
+      "reader-v3_vs_argus3-reversed": 0.11356668625705024,
+      "reader-v4_vs_argus3": 0.7561579023312156,
+      "reader-v4_vs_paired": 0.8041802578514131,
+      "reader-v4_vs_argus3-reversed": 0.11770207715705652
+    },
+    "cut_nodes": {
+      "nodes": 174,
+      "projected": 138,
+      "close": 113,
+      "median_voxels": 1.3959557403206486,
+      "p90_voxels": 8.180915464573038,
+      "ink_nodes": 113,
+      "reader-v3_vs_argus3": 0.9133552472294433,
+      "reader-v3_vs_paired": 0.9527485942645557,
+      "reader-v3_vs_argus3-reversed": 0.259158520308332,
+      "reader-v4_vs_argus3": 0.8629545071711239,
+      "reader-v4_vs_paired": 0.9078127029559638,
+      "reader-v4_vs_argus3-reversed": 0.3510018002896975
+    },
+    "within_2mm": {
+      "nodes": 2284,
+      "projected": 1769,
+      "close": 1596,
+      "median_voxels": 0.8909862488211693,
+      "p90_voxels": 4.717404772015704,
+      "ink_nodes": 1593,
+      "reader-v3_vs_argus3": 0.860516643861899,
+      "reader-v3_vs_paired": 0.8974976069952392,
+      "reader-v3_vs_argus3-reversed": 0.23209074182382128,
+      "reader-v4_vs_argus3": 0.8059514300335143,
+      "reader-v4_vs_paired": 0.8429777853481177,
+      "reader-v4_vs_argus3-reversed": 0.19577495604622602
+    },
+    "left": {
+      "nodes": 8558,
+      "projected": 6442,
+      "close": 4996,
+      "median_voxels": 2.027072681579379,
+      "p90_voxels": 8.23875635252926,
+      "ink_nodes": 4994,
+      "reader-v3_vs_argus3": 0.8128963974101583,
+      "reader-v3_vs_paired": 0.8391378482167887,
+      "reader-v3_vs_argus3-reversed": 0.19090692027897016,
+      "reader-v4_vs_argus3": 0.7568966884062377,
+      "reader-v4_vs_paired": 0.796107963825887,
+      "reader-v4_vs_argus3-reversed": 0.21984975268887721
+    },
+    "right": {
+      "nodes": 8673,
+      "projected": 6694,
+      "close": 6623,
+      "median_voxels": 0.8114704031200224,
+      "p90_voxels": 2.2147531444107655,
+      "ink_nodes": 6622,
+      "reader-v3_vs_argus3": 0.7969384353884427,
+      "reader-v3_vs_paired": 0.8536080268012882,
+      "reader-v3_vs_argus3-reversed": 0.0764996397417317,
+      "reader-v4_vs_argus3": 0.7499204757143197,
+      "reader-v4_vs_paired": 0.8049622610540053,
+      "reader-v4_vs_argus3-reversed": 0.07690906096932304
+    }
+  }
+}
