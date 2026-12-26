@@ -1,0 +1,54 @@
+{
+  "0211-20261028201525": {
+    "mesh/meta.json": [
+      "PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz/meta.json",
+      "226a79efac5de59e45f21eba9488d70d98ca58881c05a6e64a6f7a104468ac20"
+    ],
+    "mesh/x.tif": [
+      "PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz/x.tif",
+      "f0e5b5ddffa853112e730f43b02693cff69f7abbef12b16068786735fd774a6d"
+    ],
+    "mesh/y.tif": [
+      "PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz/y.tif",
+      "258708247c94bec01c4563e66e14f9689421e6ce1ee51f6d50c566267a188d4e"
+    ],
+    "mesh/z.tif": [
+      "PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz/z.tif",
+      "f8dc5b4c3a7e54bc27945d002bc3f7a617ee6be76ff960bde1653da2550b42ca"
+    ],
+    "reader-v3.tif": [
+      "PHerc0211/segments/20261028201525-crop1711-lines123-v9/ink-detection/PHerc0211-20261028201525-9.362um-1.2m-113keV-volume-20250821151803-20261019111505-reader-v3-tile384-stride192.tif",
+      "d8480555f6b6587894d3a367e70bc497ce3c405476b40b21c42134355c798f33"
+    ],
+    "reader-v4.tif": [
+      "PHerc0211/segments/20261028201525-crop1711-lines123-v9/ink-detection/PHerc0211-20261028201525-9.362um-1.2m-113keV-volume-20250821151803-20261128161652-reader-v4-tile384-stride192.tif",
+      "8848fb49558b85bf8581768aa78328e145fb11334763cdb55387750873d7ba6b"
+    ]
+  },
+  "1447-20260928183144": {
+    "mesh/meta.json": [
+      "PHerc1447/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.64um.tifxyz/meta.json",
+      "0d3fae14ff9bd548556f4cd014dc66c5b2703aa62b39f49ffc76825b35f01fbb"
+    ],
+    "mesh/x.tif": [
+      "PHerc1447/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.64um.tifxyz/x.tif",
+      "95236e6d94862ab0da66929ce8a44fc3f392220deda5a64df733f2a5e941695e"
+    ],
+    "mesh/y.tif": [
+      "PHerc1447/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.64um.tifxyz/y.tif",
+      "513148b4bf7bbbd7a6f1d9a890450b9f34d191ba6bbf31bd81a4cd1fff900620"
+    ],
+    "mesh/z.tif": [
+      "PHerc1447/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.64um.tifxyz/z.tif",
+      "0f3a725515a151ead4c60a8c870e9428d937d061def0c1911985a80044dfba32"
+    ],
+    "reader-v3.tif": [
+      "PHerc1447/segments/20260928183144-w060/ink-detection/PHerc1447-20260928183144-8.64um-1.2m-116keV-volume-20250521151220-20261019111505-reader-v3-tile384-stride192.tif",
+      "6e4c454fd5c35d36ae2b175a2a2eb9c0ce5a0c5d59687a383bd9c3377ca34ed8"
+    ],
+    "reader-v4.tif": [
+      "PHerc1447/segments/20260928183144-w060/ink-detection/PHerc1447-20260928183144-8.64um-1.2m-116keV-volume-20250521151220-20261128161652-reader-v4-tile384-stride192.tif",
+      "d09c71c855a9cd5d153f676c9801e0ce3b549def605f3dc6632862b4f88ca0d7"
+    ]
+  }
+}
