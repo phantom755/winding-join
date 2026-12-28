@@ -218,10 +218,36 @@ def clean(left, right, owner, same, step):
 
 
 def join(
-    left: Grid, right: Grid, row: float, width_mm=42.0, height_mm=18.0, anchors=None
+    left: Grid,
+    right: Grid,
+    row: float,
+    width_mm=42.0,
+    height_mm=18.0,
+    anchors=None,
+    *,
+    method="classic",
+    target_xyz=None,
+    radius_mm=0.5,
 ):
     """Join a window at a row of the right winding in DISPLAY nodes. Coordinates in the result are also displayed."""
     compatible(left, right)
+    if method not in ("classic", "quadratic"):
+        raise ValueError("Unknown placement method")
+    if method == "quadratic":
+        try:
+            from . import curvature
+        except ImportError as exc:
+            raise ValueError(
+                "The optional quadratic method requires the 'fast' extra"
+            ) from exc
+    if not np.isfinite(radius_mm) or not 0 < radius_mm <= 1:
+        raise ValueError("The target radius must be positive and at most 1 mm")
+    if target_xyz is not None:
+        if method != "quadratic":
+            raise ValueError("Choose the quadratic method to select a crossing")
+        target_xyz = np.asarray(target_xyz, dtype=float)
+        if target_xyz.shape != (3,) or not np.isfinite(target_xyz).all():
+            raise ValueError("Expected a finite target in CT x,y,z voxels")
     if not 0 <= row < right.ok.shape[0]:
         raise ValueError("Row outside the right winding")
     mm = left.mm
@@ -237,7 +263,10 @@ def join(
     cy, cx = np.rint(anchor).astype(int)
     h, w = round(0.5 * height_mm / mm), round(0.5 * width_mm / mm)
     rc = np.stack(np.mgrid[cy - h : cy + h + 1, cx - w : cx + w + 1], -1).astype("d")
-    mapped, axis, supported = registration(a, anchor, rc, mm)
+    if method == "classic":
+        mapped, axis, supported = registration(a, anchor, rc, mm)
+    else:
+        mapped, axis, supported = curvature.registration(left, right, a, anchor, rc, mm)
     y, x = rc.astype("i").transpose(2, 0, 1)
     exist = (y >= 0) & (y < left.ok.shape[0]) & (x >= 0) & (x < left.ok.shape[1])
     ll = np.full((*y.shape, 3), np.nan, "f")
@@ -247,7 +276,15 @@ def join(
     v, u = np.gradient(mapped, axis=(0, 1))
     det = v[..., 0] * u[..., 1] - v[..., 1] * u[..., 0]
     rr[(det < 0.63) | (det > 1.53) | (np.linalg.norm(v, axis=-1) > 1.55)] = np.nan
-    path, same, gap, depth = crossing(ll, rr, axis, rc, left.step, supported)
+    crossing_args = ll, rr, axis, rc, left.step, supported
+    if method == "classic":
+        path, same, gap, depth = crossing(*crossing_args)
+    elif target_xyz is None:
+        path, same, gap, depth = curvature.stratify(*crossing_args)
+    else:
+        path, same, gap, depth = curvature.costs(
+            *crossing_args, target_xyz, mm, radius_mm
+        )
     owner = np.where(np.arange(y.shape[1])[None] <= path[:, None], 1, 2).astype("u1")
     owner[
         ((owner == 1) & ~np.isfinite(ll[..., 0]))
@@ -292,4 +329,17 @@ def join(
         "max_normal_difference_voxels": float(depth[touches].max() * left.step),
         "median_chart_difference_voxels": float(np.median(gap[touches]) * left.step),
     }
-    return Patch(xyz, owner, rc, mapped, path, report)
+    result = Patch(xyz, owner, rc, mapped, path, report)
+    if method == "quadratic":
+        report.update(method=method, normal_limit_step=curvature.LIMIT)
+    if target_xyz is not None:
+        distance, edge = curvature.proximity(result, target_xyz, mm, left.step)
+        if not np.isfinite(distance) or distance > radius_mm:
+            raise JoinRejected("No targeted crossing survived the geometric checks")
+        report.update(
+            target_xyz=target_xyz.tolist(),
+            radius_mm=float(radius_mm),
+            distance_mm=distance,
+            crossing_edge=edge,
+        )
+    return result

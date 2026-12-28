@@ -223,6 +223,38 @@ def _write_and_verify(out, p, left, right, carry_quality):
     return audit
 
 
+def verify_target(report, left, owner, xyz):
+    """Recheck both endpoints in the native exported file without refitting."""
+    keys = {"target_xyz", "crossing_edge", "radius_mm", "distance_mm"}
+    if not keys.intersection(report):
+        return {}
+    if not keys.issubset(report) or report.get("method") != "quadratic":
+        raise ValueError("Incomplete crossing target")
+    point = np.asarray(report["target_xyz"], dtype=float)
+    edge = np.asarray(report["crossing_edge"])
+    radius = float(report["radius_mm"])
+    if point.shape != (3,) or not np.isfinite(point).all() or not 0 < radius <= 1:
+        raise ValueError("Invalid crossing target")
+    if edge.shape != (2,) or edge.dtype.kind not in "iu":
+        raise ValueError("Invalid crossing address")
+    y, x = map(int, edge)
+    entries = owner[order(left)]
+    if not (
+        0 <= y < entries.shape[0]
+        and 0 <= x < entries.shape[1] - 1
+        and entries[y, x] == 1
+        and entries[y, x + 1] == 2
+    ):
+        raise ValueError("The specified edge does not cross between sources")
+    pair = xyz[order(left)][y, x : x + 2].astype(float)
+    distance = float(np.linalg.norm(pair - point, axis=1).max() * left.mm / left.step)
+    if not distance <= radius or not np.isclose(
+        distance, report["distance_mm"], atol=1.0e-6, rtol=0
+    ):
+        raise ValueError("The target distance was not reproduced")
+    return {"verified_distance_mm": distance}
+
+
 def check_surface(out, left, right):
     """Recompute every exported node from its original grid, using saved native indices only."""
     out = Path(out)
@@ -342,6 +374,7 @@ def check_surface(out, left, right):
         raise ValueError("Edge count mismatch")
     return {
         **seam,
+        **verify_target(report, left, owner, xyz),
         "verified_nodes": int((owner > 0).sum()),
         "maximum_transfer_error_voxels": error,
         "min_step_ratio": min(lengths),

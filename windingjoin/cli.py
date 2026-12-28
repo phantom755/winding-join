@@ -43,6 +43,12 @@ def parser():
     )
     size = argparse.ArgumentParser(add_help=False)
     size.add_argument(
+        "--method",
+        choices=("classic", "quadratic"),
+        default="classic",
+        help="Placement algorithm. Install the fast extra for quadratic.",
+    )
+    size.add_argument(
         "--width-mm", type=float, default=42.0, help="Requested width in mm (42)"
     )
     size.add_argument(
@@ -96,6 +102,19 @@ def parser():
         parents=[common],
         help="Reconstruct each mesh node from saved source indices",
     )
+    make.add_argument(
+        "--target-xyz",
+        nargs=3,
+        type=float,
+        metavar=("X", "Y", "Z"),
+        help="Aim the crossing at a point in CT voxels with the quadratic method.",
+    )
+    make.add_argument(
+        "--radius-mm",
+        type=float,
+        default=0.5,
+        help="Maximum distance of both crossing endpoints from the target in mm (0.5).",
+    )
     check.add_argument("--out", type=Path, required=True, help="Existing export")
     return root
 
@@ -114,7 +133,7 @@ def flip_row(right, row):
     return float(row if right.sense[0] == 1 else right.ok.shape[0] - 1 - row)
 
 
-def inspect(left, right, width, height):
+def inspect(left, right, width, height, method="classic"):
     anchors = match(left, right)
     rows = np.unique(anchors[:, 0])
     result = {"anchors": len(anchors), "distinct_right_rows": len(rows), "trials": []}
@@ -123,7 +142,9 @@ def inspect(left, right, width, height):
         for row in sorted(selected, key=lambda r: flip_row(right, r)):
             trial = {"native_right_row": flip_row(right, row)}
             try:
-                report = join(left, right, float(row), width, height, anchors).report
+                report = join(
+                    left, right, float(row), width, height, anchors, method=method
+                ).report
                 trial.update(
                     accepted=True,
                     support=report["support"],
@@ -142,7 +163,7 @@ def run(args):
     if args.command == "verify":
         return check_surface(args.out, left, right)
     if args.command == "inspect":
-        return inspect(left, right, args.width_mm, args.height_mm)
+        return inspect(left, right, args.width_mm, args.height_mm, args.method)
     if bool(args.maps) != (args.pixels_per_node is not None):
         raise ValueError("Supply --maps and --pixels-per-node together")
     maps = None
@@ -156,7 +177,16 @@ def run(args):
         maps = [tifffile.imread(p) for p in args.maps]
         if any(m.ndim != 2 for m in maps):
             raise ValueError("Expected two single-plane TIFFs")
-    patch = join(left, right, flip_row(right, args.row), args.width_mm, args.height_mm)
+    patch = join(
+        left,
+        right,
+        flip_row(right, args.row),
+        args.width_mm,
+        args.height_mm,
+        method=args.method,
+        target_xyz=args.target_xyz,
+        radius_mm=args.radius_mm,
+    )
     patch.report["native_right_row"] = args.row
     audit = write_surface(args.out, patch, left, right, args.carry_quality)
     if args.carry_quality and not any(args.out.glob("source-*.tif")):
