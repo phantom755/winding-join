@@ -2,6 +2,8 @@
 
 **Follow a passage across two overlapping winding maps.** Winding Join makes a small, continuous `tifxyz` surface where two charts cover the same papyrus. Every exported point links back to one of the two inputs. Where the charts disagree or end, the output retains a hole or declines the join.
 
+**New in 0.2.0** — [Fit a curved seam or aim for a point](#optional-faster-placement-and-a-crossing-near-a-chosen-point), [sample three-corner edges](UPDATES.md#recover-support-at-an-edge), or [compare registered ink](UPDATES.md#check-ink-after-alignment). On 264 comparable pairs outside development, the curved fit cut median placement error by **44.3%** relative to the original local fit. It remains optional. [Measurements and limitations](UPDATES.md) · [Pair-level data](examples/placement.csv)
+
 A single placement of two flat maps can line up the top of a column and miss the bottom by millimeters. On PHerc. 211 a local fit reduced typical placement error from **2.83 mm to 0.26 mm** against ScrollRead's whole-scroll overview. The comparison withheld strips of the surface during fitting. It measures where the same physical points land on a map. It cannot determine which letters those points contain.
 
 ![Side-by-side comparison of overview and local placement at the same two cuts](results/paired.png)
@@ -26,6 +28,19 @@ python -m pytest -q
 ```
 
 `python -m windingjoin` works in place of `winding-join`. Each join needs a new output directory. To see a refusal, make a second example with `python examples/synthetic.py work/apart --separate` and try the same join with its two surfaces. That example moves one surface half a grid step through the papyrus.
+
+## Optional faster placement and a crossing near a chosen point
+
+Install with `python -m pip install ".[fast]"` to enable `--method quadratic` on `inspect` and `join`. The default is `classic`, which reproduces the examples and figures in this guide. The accelerated solver fits curved local displacements, limits the separation along either surface normal to one tenth of a grid step and applies the same source checks during export. The first call can take longer while Numba compiles the solver. Use a writable cache.
+
+The synthetic example above also contains a point in the overlap near row 62 of the right grid. Request a crossing near that point, then verify the saved files.
+
+```sh
+python -m windingjoin join work/demo/left work/demo/right --voxel-um 9.362 --row 62 --method quadratic --target-xyz 2856.67 1522.75 856.13 --radius-mm 0.5 --out work/target
+python -m windingjoin verify work/demo/left work/demo/right --voxel-um 9.362 --out work/target
+```
+
+Give X, Y and Z in the shared CT frame, in voxels. The radius is a physical distance in millimeters. Both ends of at least one crossing edge must lie inside it. The verified example reports about 0.21 mm. The native right row remains required to locate the overlap. Omit both target options for a free crossing. A refused crossing leaves a gap for review. This check tests the geometry of a seam and cannot establish that a mark is writing.
 
 ## Reproduce the PHerc. 211 mesh
 
